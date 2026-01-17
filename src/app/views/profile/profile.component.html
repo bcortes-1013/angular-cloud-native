@@ -1,0 +1,24 @@
+<div class="profile-container">
+    <mat-card class="profile-card">
+        <div class="profile-icon-container">
+            <mat-icon class="profile-icon">account_circle</mat-icon>
+        </div>
+
+        <mat-card-content>
+            <div class="profile-row">
+                <span class="label">Nombre</span>
+                <span class="value">{{ profile?.name }}</span>
+            </div>
+
+            <div class="profile-row">
+                <span class="label">Email</span>
+                <span class="value">{{ profile?.preferred_username }}</span>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>
+
+
+<!-- 
+<h4><button (click)="llamarBackend()">Llamar backend</button></h4>
+<h4>Response backend: {{mostrarResponseBackend() | json}}</h4> -->

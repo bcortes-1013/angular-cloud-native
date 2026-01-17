@@ -1,0 +1,57 @@
+<header>
+    <mat-toolbar class="app-toolbar bg-navbar">
+
+        <!-- Logo + título -->
+        <a class="brand" routerLink="/">
+            <img
+                src="assets/img/logo.webp"
+                alt="Icono Supertienda"
+                class="brand-logo"
+            />
+            <span class="brand-title">{{ title }}</span>
+        </a>
+
+        <!-- Spacer -->
+        <span class="spacer"></span>
+
+        <!-- Menú cuando está logueado -->
+        <ng-container *ngIf="loginDisplay; else loginActions">
+            <a mat-button class="btn-navbar" routerLink="/cart">
+                <mat-icon>shopping_cart</mat-icon>
+                Carrito
+            </a>
+
+            <a mat-button class="btn-navbar" routerLink="/catalog">
+                <mat-icon>shopping_catalog</mat-icon>
+                Catálogo
+            </a>
+
+            <a mat-button class="btn-navbar" routerLink="/profile">
+                <mat-icon>person</mat-icon>
+                Perfil
+            </a>
+
+            <button
+                mat-button
+                class="btn-navbar"
+                (click)="logout(true)"
+            >
+                <mat-icon>logout</mat-icon>
+                Cerrar sesión
+            </button>
+        </ng-container>
+
+        <!-- Acciones cuando NO está logueado -->
+        <ng-template #loginActions>
+            <button
+                mat-raised-button
+                class="btn-navbar"
+                (click)="loginPopup()"
+            >
+                <mat-icon>login</mat-icon>
+                Iniciar sesión
+            </button>
+        </ng-template>
+
+    </mat-toolbar>
+</header>

@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { DefaultBackendService } from '../service/default-backend.service';
 import { CommonModule } from '@angular/common';
-import { MsalService } from '@azure/msal-angular';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { jwtDecode } from "jwt-decode";
-
 
 type ProfileType = {
   name?: string;
@@ -15,15 +14,17 @@ type ProfileType = {
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  imports: [CommonModule],
-  styleUrls: [],
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatIconModule,
+    MatButtonModule,
+  ],
+  styleUrl: './profile.component.scss',
   standalone: true,
 })
 export class ProfileComponent implements OnInit {
   profile: ProfileType | undefined;
-  responseBackend!: object;
-
-  constructor(private authService: MsalService,private http: HttpClient, private backendService: DefaultBackendService) {}
 
   ngOnInit() {
     this.getProfile(environment.apiConfig.uri);
@@ -68,14 +69,5 @@ export class ProfileComponent implements OnInit {
       console.error('Error al decodificar el token:', error);
       return null;
     }
-  }
-  llamarBackend(): void {
-    this.backendService.consumirBackend().subscribe(response => {
-      this.responseBackend = response;
-    });
-  }
-
-  mostrarResponseBackend(): string {
-    return JSON.stringify(this.responseBackend);
   }
 }

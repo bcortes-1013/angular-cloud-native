@@ -1,0 +1,21 @@
+<div class="cart-container">
+  <h2>Carrito de Compras</h2>
+  <div *ngIf="cart.length === 0" class="empty-cart">
+    El carrito está vacío.
+  </div>
+  <div *ngFor="let item of cart" class="cart-item">
+    <div class="item-details">
+      <h3>{{ item.name }}</h3>
+      <p>Precio: ${{ item.price }}</p>
+      <p>Cantidad: {{ item.quantity }}</p>
+      <p>Subtotal: ${{ item.price * item.quantity }}</p>
+    </div>
+    <button (click)="removeItem(item.id)" class="remove-btn">Eliminar</button>
+  </div>
+  <div *ngIf="cart.length > 0" class="cart-total">
+    <h3>Total: ${{ getTotal() }}</h3>
+    <button (click)="clearCart()" class="clear-btn">Vaciar Carrito</button>
+    <button (click)="buyCart()" class="buy-btn">Comprar</button>
+  </div>
+  <div>{{mostrarResponseBackend() | json}}</div>
+</div>

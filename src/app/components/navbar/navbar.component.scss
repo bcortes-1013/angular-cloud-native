@@ -1,0 +1,42 @@
+@use 'colors' as *;
+
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-logo {
+  height: 25px;
+}
+
+.brand-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.bg-navbar {
+  background-color: $color-1;
+  color: $color-7;
+}
+
+.mat-toolbar .btn-navbar.mat-mdc-button-base {
+  --mdc-text-button-label-text-color: var(--color-7);
+}
+
+.mat-toolbar .btn-navbar.mat-mdc-button-base:hover {
+  --mdc-text-button-label-text-color: var(--color-5);
+}

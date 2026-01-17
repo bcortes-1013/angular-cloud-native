@@ -1,0 +1,44 @@
+<div class="home-container">
+    <mat-card class="home-card">
+        <!-- NO LOGUEADO -->
+        @if (!loginDisplay) {
+            <div class="home-icon-container">
+                <mat-icon class="home-icon">lock_open</mat-icon>
+            </div>
+
+            <p class="home-text-title">
+                Bienvenido al proyecto Angular con autenticación Azure AD
+            </p>
+
+            <p class="home-text-subtitle">
+                Este proyecto demuestra cómo integrar <strong>MSAL Angular</strong> con <strong>Azure AD B2C</strong> para autenticación segura
+            </p>
+
+            <p class="home-text-subtitle">
+                Inicia sesión para acceder a tu perfil y consumir recursos protegidos como Microsoft Graph
+            </p>
+        }
+       
+        <!-- LOGUEADO -->
+        @if (loginDisplay) {
+            <div class="home-icon-container">
+                <mat-icon class="home-icon">check_circle</mat-icon>
+            </div>
+
+            <p class="home-text-title">
+                Has iniciado sesión correctamente
+            </p>
+
+            <p class="home-text-subtitle">
+                Revisa la información de tu cuenta en la sección <strong>Perfil</strong>
+            </p>
+
+            <!-- <mat-card-actions align="end">
+                <a mat-flat-button class="btn-primary" routerLink="/profile">
+                    <mat-icon>person</mat-icon>
+                    Ver perfil
+                </a>
+            </mat-card-actions> -->
+        }
+    </mat-card>
+</div>

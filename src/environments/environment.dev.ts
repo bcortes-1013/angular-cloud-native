@@ -2,7 +2,7 @@ export const environment = {
   production: false,
   msalConfig: {
     auth: {
-      clientId: '0b5db7ec-8452-4f45-b6eb-4191c3a02bbb',
+      clientId: 'dae5b8df-3c77-43d0-938a-19492f874249',
       authority: 'https://login.microsoftonline.com/common',
     },
   },
