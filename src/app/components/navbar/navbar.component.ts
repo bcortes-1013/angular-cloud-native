@@ -42,7 +42,7 @@ import { CommonModule } from '@angular/common';
   ],
 })
 export class NavbarComponent implements OnInit, OnDestroy {
-  title = 'BurgerQueen';
+  title = 'UrbanFlow';
   isIframe = false;
   loginDisplay = false;
   private readonly _destroying$ = new Subject<void>();

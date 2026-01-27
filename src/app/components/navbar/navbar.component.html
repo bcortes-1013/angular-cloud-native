@@ -4,7 +4,7 @@
         <!-- Logo + título -->
         <a class="brand" routerLink="/">
             <img
-                src="assets/img/logo.webp"
+                src="assets/img/logo.png"
                 alt="Icono Supertienda"
                 class="brand-logo"
             />
@@ -16,14 +16,9 @@
 
         <!-- Menú cuando está logueado -->
         <ng-container *ngIf="loginDisplay; else loginActions">
-            <a mat-button class="btn-navbar" routerLink="/cart">
-                <mat-icon>shopping_cart</mat-icon>
-                Carrito
-            </a>
-
-            <a mat-button class="btn-navbar" routerLink="/catalog">
-                <mat-icon>shopping_catalog</mat-icon>
-                Catálogo
+            <a mat-button class="btn-navbar" routerLink="/vehicles">
+                <mat-icon>directions_car</mat-icon>
+                Vehículos
             </a>
 
             <a mat-button class="btn-navbar" routerLink="/profile">

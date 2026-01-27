@@ -1,0 +1,151 @@
+@use 'colors' as *;
+
+// Layout Helpers
+.main-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.container-width {
+  width: 100%;
+  max-width: 800px; // Similar al container de bootstrap
+  padding: 0 1rem;
+}
+
+.header-center {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  
+  mat-card-title {
+    font-size: 1.8rem;
+    color: var(--color-8); // Color claro para el título
+  }
+}
+
+// Card Styling
+.custom-card {
+  // Usamos el color-2 (oscuro) para el fondo del card
+  background-color: var(--color-2); 
+  color: var(--color-8); // Texto claro
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+// Grid System (Reemplazo de Row/Col)
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr; // 2 columnas iguales
+  gap: 1rem; // Espacio entre columnas
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; // 1 columna en móvil
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+// Angular Material Overrides para Dark Mode (Usando tu paleta)
+// Esto fuerza a los inputs a verse bien sobre el fondo oscuro
+::ng-deep .mat-mdc-form-field {
+  margin-bottom: 20px;
+
+  .mat-mdc-text-field-wrapper {
+    background-color: var(--color-1) !important; // Fondo del input más oscuro
+  }
+
+  .mat-mdc-form-field-input-control {
+    color: var(--color-7) !important; // Texto tipeado claro
+    padding: 20px 10px 5px;
+    &::placeholder {
+      color: var(--color-5) !important;
+    }
+  }
+
+  .mat-mdc-floating-label {
+    color: var(--color-6) !important; // Label flotante
+  }
+  
+  // Bordes y focus
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--color-4) !important;
+  }
+}
+
+// Botones Custom
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+.btn-primary-custom {
+  background-color: var(--color-8) !important; // Color claro de fondo
+  color: var(--color-1) !important; // Texto oscuro
+  font-weight: bold;
+  flex: 1;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+}
+
+.btn-secondary-custom {
+  color: var(--color-6) !important;
+  border-color: var(--color-5) !important;
+  flex: 1;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+}
+
+// Alertas Custom
+.custom-alert {
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+.error-alert {
+  background-color: rgba(255, 82, 82, 0.15);
+  color: #ff5252; // Rojo material
+  border: 1px solid #ff5252;
+}
+
+.success-alert {
+  background-color: rgba(105, 240, 174, 0.15);
+  color: #69f0ae; // Verde material
+  border: 1px solid #69f0ae;
+}
+
+// Link volver
+.back-link-container {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.link-custom {
+  color: var(--color-5);
+  text-decoration: none !important;
+  &:hover {
+    color: var(--color-8);
+    text-decoration: underline;
+  }
+}
+
+// Animación (Mantenida de tu código original)
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

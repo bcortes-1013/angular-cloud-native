@@ -2,19 +2,25 @@ import { Routes } from '@angular/router';
 import { FailedComponent } from './failed/failed.component';
 import { HomeComponent } from './views/home/home.component';
 import { ProfileComponent } from './views/profile/profile.component';
-import { CatalogComponent } from './views/catalog/catalog.component';
-import { CartComponent } from './views/cart/cart.component';
+import { CreateVehicleComponent } from './views/vehicles/create-vehicle/create-vehicle.component';
+import { ListVehicleComponent } from './views/vehicles/list-vehicle/list-vehicle.component';
+import { EditVehicleComponent } from './views/vehicles/edit-vehicle/edit-vehicle.component';
 import { MsalGuard } from '@azure/msal-angular';
 
 export const routes: Routes = [
   {
-    path: 'catalog',
-    component: CatalogComponent,
+    path: 'vehicles/create',
+    component: CreateVehicleComponent,
+    canActivate: [MsalGuard],
+  },
+  {
+    path: 'vehicles',
+    component: ListVehicleComponent,
     canActivate: [MsalGuard],
   },
     {
-    path: 'cart',
-    component: CartComponent,
+    path: 'vehicles/edit/:id',
+    component: EditVehicleComponent,
     canActivate: [MsalGuard],
   },
   {

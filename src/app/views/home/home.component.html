@@ -1,17 +1,20 @@
 <div class="home-container">
     <mat-card class="home-card">
-        <!-- NO LOGUEADO -->
         @if (!loginDisplay) {
             <div class="home-icon-container">
                 <mat-icon class="home-icon">lock_open</mat-icon>
             </div>
 
             <p class="home-text-title">
-                Bienvenido al proyecto Angular con autenticación Azure AD
+                Bienvenido a UrbanFlow
             </p>
 
             <p class="home-text-subtitle">
-                Este proyecto demuestra cómo integrar <strong>MSAL Angular</strong> con <strong>Azure AD B2C</strong> para autenticación segura
+                Proyecto de integración <strong>MSAL Angular</strong> con <strong>Azure AD B2C</strong> para autenticación segura
+            </p>
+
+            <p class="home-text-subtitle">
+                Ahora incluye gestión de API con <strong>AWS</strong> - <strong>API Gateway</strong>
             </p>
 
             <p class="home-text-subtitle">
@@ -19,7 +22,6 @@
             </p>
         }
        
-        <!-- LOGUEADO -->
         @if (loginDisplay) {
             <div class="home-icon-container">
                 <mat-icon class="home-icon">check_circle</mat-icon>
@@ -33,12 +35,9 @@
                 Revisa la información de tu cuenta en la sección <strong>Perfil</strong>
             </p>
 
-            <!-- <mat-card-actions align="end">
-                <a mat-flat-button class="btn-primary" routerLink="/profile">
-                    <mat-icon>person</mat-icon>
-                    Ver perfil
-                </a>
-            </mat-card-actions> -->
+            <p class="home-text-subtitle">
+                Menú de gestión de <strong>Vehículos</strong> habilitado en la barra de navegación
+            </p>
         }
     </mat-card>
 </div>

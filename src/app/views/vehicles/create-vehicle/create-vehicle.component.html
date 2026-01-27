@@ -1,0 +1,100 @@
+<main class="main-container">
+  <div class="container-width">
+    
+    <mat-card class="custom-card animate-slideUp">
+      <mat-card-header class="header-center">
+        <mat-card-title>Registro de Vehículo</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          
+          <div class="grid-2-col">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label class="input-label">Patente</mat-label>
+              <input matInput formControlName="patente" placeholder="ABCD-12">
+              <mat-error *ngIf="form.get('patente')?.hasError('required')">
+                Patente obligatoria
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>IMEI</mat-label>
+              <input matInput formControlName="imei" placeholder="358921056789123">
+              <mat-error *ngIf="form.get('imei')?.hasError('required')">
+                IMEI obligatorio
+              </mat-error>
+              <mat-error *ngIf="form.get('imei')?.hasError('minlength') || form.get('imei')?.hasError('maxlength')">
+                Debe tener 15 caracteres
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="grid-2-col">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Latitud</mat-label>
+              <input matInput type="number" formControlName="lat" placeholder="-33.4489">
+              <mat-error *ngIf="form.get('lat')?.hasError('required')">
+                Requerido
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Longitud</mat-label>
+              <input matInput type="number" formControlName="lon" placeholder="-70.6693">
+              <mat-error *ngIf="form.get('lon')?.hasError('required')">
+                Requerido
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="grid-2-col">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Odómetro (km)</mat-label>
+              <input matInput type="number" formControlName="odometro" placeholder="15000">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Fecha Tracker</mat-label>
+              <input matInput type="datetime-local" formControlName="dtTracker">
+              <mat-error *ngIf="form.get('dtTracker')?.hasError('required')">
+                Fecha requerida
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <input matInput formControlName="descripcion" placeholder="Ej: Vehículo de prueba">
+            <mat-error *ngIf="form.get('descripcion')?.hasError('required')">
+              Descripción obligatoria
+            </mat-error>
+          </mat-form-field>
+
+          <div *ngIf="mensajeError" class="custom-alert error-alert">
+            {{ mensajeError }}
+          </div>
+
+          <div *ngIf="mensajeOk" class="custom-alert success-alert">
+            {{ mensajeOk }}
+          </div>
+
+          <div class="actions-row">
+            <button mat-raised-button class="btn-primary-custom" type="submit">
+              Registrar Vehículo
+            </button>
+            
+            <button mat-stroked-button class="btn-secondary-custom" type="button" (click)="form.reset()">
+              Limpiar
+            </button>
+          </div>
+
+          <div class="back-link-container">
+            <a routerLink="/vehicles" class="link-custom">Volver al Listado</a>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</main>

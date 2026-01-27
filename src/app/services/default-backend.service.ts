@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 export class DefaultBackendService {
 
   // private apiUrl = 'https://15pe79tui0.execute-api.us-east-1.amazonaws.com/';
-  private apiUrl = 'http://localhost:8080/mensaje';
+  private apiUrl = 'https://pcgixkdrg2.execute-api.us-east-1.amazonaws.com';
   private httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -21,6 +21,6 @@ export class DefaultBackendService {
       key: 'Hola mundo'
     };
 
-    return this.http.get(this.apiUrl, this.httpOptions);
+    return this.http.post(this.apiUrl, body, this.httpOptions);
   }
 }

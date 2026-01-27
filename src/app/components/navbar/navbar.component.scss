@@ -29,8 +29,8 @@
 }
 
 .bg-navbar {
-  background-color: $color-1;
-  color: $color-7;
+  background-color: var(--color-1);
+  color: var(--color-7);
 }
 
 .mat-toolbar .btn-navbar.mat-mdc-button-base {

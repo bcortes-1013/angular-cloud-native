@@ -11,4 +11,3 @@ export const environment = {
     uri: 'https://graph.microsoft.com/v1.0/me',
   },
 };
-

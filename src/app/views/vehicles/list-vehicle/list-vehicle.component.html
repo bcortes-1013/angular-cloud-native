@@ -1,0 +1,67 @@
+<div class="main-container">
+  <div class="container-width">
+
+    <div class="header-row">
+      <h2>Listado de Vehículos</h2>
+      <button mat-raised-button class="btn-create" (click)="createVehicle()">
+        <mat-icon>add</mat-icon> Nuevo Vehículo
+      </button>
+    </div>
+
+    <div *ngIf="error" class="custom-alert error-alert animate-slideUp">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ error }}</span>
+    </div>
+
+    <div *ngIf="loading" class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando datos...</p>
+    </div>
+
+    <div class="table-container mat-elevation-z8" *ngIf="!loading && !error">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Patente</th>
+            <th>IMEI</th>
+            <th>Descripción</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Odómetro</th>
+            <th>Fecha Tracker</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let vehicle of vehicles">
+            <td class="fw-bold">{{ vehicle.patente }}</td>
+            <td>{{ vehicle.imei }}</td>
+            <td>{{ vehicle.descripcion }}</td>
+            <td>{{ vehicle.lat | number:'1.4-6' }}</td>
+            <td>{{ vehicle.lon | number:'1.4-6' }}</td>
+            <td>{{ vehicle.odometro | number }} km</td>
+            <td>{{ vehicle.dtTracker }}</td>
+            
+            <td class="actions-cell">
+              <button mat-stroked-button class="btn-edit" (click)="editVehicle(vehicle.id!)">
+                <mat-icon>edit</mat-icon> Editar
+              </button>
+              
+              <button mat-stroked-button color="warn" (click)="deleteVehicle(vehicle.id!)">
+                <mat-icon>delete</mat-icon> Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="vehicles.length === 0">
+            <td colspan="6" class="empty-state">
+              <mat-icon class="large-icon">directions_car</mat-icon>
+              <p>No hay vehículos registrados en el sistema.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
